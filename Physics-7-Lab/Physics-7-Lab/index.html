@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f0e8"><meta name="description" content="Интерактивная лаборатория физики для 7 класса: короткие уроки, опыты и проверка знаний.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<title>Физика · 7 класс — учебная тетрадь</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d34;--panel2:#1a2742;--line:#293754;--text:#f4f7ff;--muted:#9eacc7;--blue:#6c9cff;--cyan:#5ee1d0;--violet:#a88bff;--green:#65d6a5;--red:#ff7f91;--shadow:0 18px 50px #02061755}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 90% -10%,#24376b55,transparent 65%),radial-gradient(700px 500px at -10% 40%,#203a4b44,transparent 65%),var(--bg);color:var(--text);font:400 15px/1.62 "DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.shell{max-width:1120px;margin:auto;padding:22px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#6c9cff,#9b7bff);display:grid;place-items:center;box-shadow:0 8px 25px #668cff44;font-size:23px}.brand strong{display:block;font-size:17px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:12px}.top-right{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#121b30;border-radius:999px;padding:8px 12px;color:#cbd7f1;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#273a60;color:#cfe0ff;font-weight:700}
+.hero{display:grid;grid-template-columns:1.45fr .8fr;gap:18px;margin-bottom:22px}.hero-main,.hero-side,.card,.lesson-card,.quiz-box,.demo{background:linear-gradient(145deg,#17233d,#111a2e);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.hero-main{padding:28px;position:relative;overflow:hidden}.hero-main:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #6c9cff22;border-radius:50%;right:-75px;top:-105px;box-shadow:0 0 0 35px #6c9cff08,0 0 0 70px #6c9cff05}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.08;letter-spacing:-1.5px;margin:12px 0}.hero p{color:var(--muted);max-width:520px;margin:0 0 22px}.primary,.secondary,.ghost{padding:12px 17px;border-radius:12px;font-weight:700;transition:.2s}.primary{background:linear-gradient(110deg,#5b8fff,#8875ff);box-shadow:0 8px 22px #638aff33}.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}.secondary{background:#263b61;color:#dce8ff;border:1px solid #3b5682}.ghost{background:transparent;border:1px solid var(--line);color:#c3d0e9}.hero-side{padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:205px}.side-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.big-stat{font-size:38px;font-weight:800;letter-spacing:-1.5px;margin-top:8px}.progress{height:8px;border-radius:99px;background:#283651;overflow:hidden;margin:12px 0 7px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:99px;transition:width .35s}.stat-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 2px 14px;gap:10px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.4px}.section-head span{font-size:12px;color:var(--muted)}.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.topic{padding:18px;text-align:left;background:linear-gradient(145deg,#182540,#121b30);border:1px solid var(--line);border-radius:18px;min-height:185px;transition:.22s;position:relative;overflow:hidden}.topic:hover{transform:translateY(-3px);border-color:#5876ac}.topic .emoji{font-size:29px;display:block;margin-bottom:16px}.topic h3{margin:0 0 5px;font-size:17px}.topic p{margin:0;color:var(--muted);font-size:12px;max-width:260px}.topic .topic-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#aabbd9;font-size:11px}.tag{padding:4px 8px;border-radius:7px;background:#233657;color:#b9d1ff;font-size:10px;font-weight:700}.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{padding:19px}.card h3{margin:0 0 12px;font-size:15px}.activity{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #27334c}.activity:last-child{border:0}.activity-icon{width:34px;height:34px;border-radius:11px;background:#263a5b;display:grid;place-items:center}.activity b{font-size:12px}.activity small{display:block;color:var(--muted);font-size:11px}.tip{color:#c8d6f1;font-size:13px;background:#1a2a46;border:1px solid #30476c;border-radius:13px;padding:13px}
+.view{display:none}.view.active{display:block}.back{background:transparent;color:#aebddd;padding:7px 0;margin:0 0 14px}.page-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.page-head h1{font-size:27px;margin:2px 0}.page-head p{margin:0;color:var(--muted);font-size:13px}.lesson-layout{display:grid;grid-template-columns:1fr 300px;gap:16px}.lesson-card{padding:24px}.lesson-card h2{font-size:22px;margin:0 0 10px}.lesson-card p{color:#c1cde3}.lesson-card h3{font-size:16px;margin:22px 0 8px}.formula{font-size:22px;font-weight:750;letter-spacing:.5px;background:#0e172a;border:1px solid #2d4164;padding:15px 17px;border-radius:13px;color:#bcd3ff;display:inline-block;margin:7px 0}.note{border-left:3px solid var(--cyan);background:#152b3b;padding:12px 14px;border-radius:0 12px 12px 0;color:#d2e7ec;margin:16px 0}.side-lesson{display:flex;flex-direction:column;gap:12px}.demo{padding:18px}.demo h3{margin:0 0 5px;font-size:15px}.demo p{color:var(--muted);font-size:12px;margin:0 0 14px}.demo label{display:flex;justify-content:space-between;color:#c7d5ed;font-size:12px;margin:12px 0 6px}.demo input{width:100%;accent-color:var(--blue)}.demo-result{font-size:13px;color:var(--cyan);margin-top:10px;font-weight:700}.quiz-box{padding:22px;max-width:760px;margin:auto}.quiz-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.q-progress{height:5px;background:#293650;border-radius:9px;margin:13px 0 22px;overflow:hidden}.q-progress span{display:block;height:100%;background:var(--cyan);width:0}.question{font-size:20px;font-weight:750;margin:0 0 18px;line-height:1.35}.answers{display:grid;gap:9px}.answer{background:#1b2944;border:1px solid #30415f;border-radius:12px;text-align:left;padding:13px 15px;color:#e3eaff;transition:.15s}.answer:hover:not(:disabled){border-color:#7199e6;background:#223454}.answer.correct{border-color:#4bc99a;background:#143b36}.answer.wrong{border-color:#f27d91;background:#402535}.feedback{display:none;margin-top:15px;padding:13px;border-radius:12px;font-size:13px}.feedback.show{display:block}.feedback.good{background:#143b36;color:#a6f1d0}.feedback.bad{background:#402535;color:#ffc1ca}.quiz-actions{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}.open-answer{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}.open-answer textarea{width:100%;min-height:90px;resize:vertical;background:#0e172a;color:var(--text);border:1px solid #334463;border-radius:12px;padding:12px;outline:none}.open-answer textarea:focus{border-color:var(--blue)}.muted{color:var(--muted)}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#e8f1ff;color:#15233d;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:5;font-weight:700;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}.empty{text-align:center;padding:35px;color:var(--muted)}
+
+/* Refined typography: calm hierarchy, readable body copy, restrained display type */
+h1,h2,h3,.brand strong,.big-stat,.question,.formula{font-family:"Manrope","DM Sans",ui-sans-serif,system-ui,sans-serif}
+.brand strong{font-weight:800;letter-spacing:-.45px}
+.brand small{letter-spacing:.15px}
+.hero h1{font-weight:800;letter-spacing:-1.9px;line-height:1.12}
+.hero p{font-size:15px;line-height:1.72;letter-spacing:.02px}
+.section-head h2{font-weight:750;letter-spacing:-.65px}
+.topic h3{font-weight:750;letter-spacing:-.35px}
+.topic p,.lesson-card p{line-height:1.72;letter-spacing:.01px}
+.lesson-card h2{font-weight:800;letter-spacing:-.7px;line-height:1.22}
+.lesson-card h3,.card h3,.demo h3{font-weight:750;letter-spacing:-.25px}
+.page-head h1{font-weight:800;letter-spacing:-.9px;line-height:1.18}
+.question{font-weight:750;letter-spacing:-.45px;line-height:1.4}
+.answer{font-weight:500;line-height:1.5;letter-spacing:.02px}
+.primary,.secondary,.ghost{font-family:"DM Sans",ui-sans-serif,system-ui,sans-serif;font-weight:700;letter-spacing:.05px}
+.pill,.tag,.eyebrow,.quiz-meta,.stat-foot{font-family:"DM Sans",ui-sans-serif,system-ui,sans-serif}
+.formula{font-weight:750;letter-spacing:-.35px}
+.muted,.topic p,.hero-side,.demo p{font-size:13px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #8db4ff;outline-offset:3px}
+
+@media(max-width:760px){.shell{padding:15px 14px 40px}.top{margin-bottom:20px}.hero{grid-template-columns:1fr}.hero-main{padding:23px}.hero h1{letter-spacing:-1.25px}.hero-side{min-height:160px}.topics{grid-template-columns:1fr 1fr}.topic{min-height:175px;padding:15px}.lesson-layout{grid-template-columns:1fr}.side-lesson{display:grid;grid-template-columns:1fr 1fr}.bottom-grid{grid-template-columns:1fr}.section-head{margin-top:24px}.page-head{align-items:flex-start}.page-head h1{font-size:23px}}
+@media(max-width:430px){.topics{grid-template-columns:1fr}.topic{min-height:145px}.topic .emoji{margin-bottom:8px}.topic .topic-bottom{margin-top:12px}.side-lesson{grid-template-columns:1fr}.pill.hide-mobile{display:none}.quiz-box{padding:16px}.question{font-size:18px}}
+
+
+/* Учебная тетрадь: бумага, спокойная типографика, минимум декоративных эффектов. */
+:root{
+ --bg:#f4f1e9;--panel:#fffefa;--panel2:#f8f6f0;--line:#dcd7cb;
+ --text:#292f31;--muted:#6d7472;--blue:#28566b;--cyan:#477b70;
+ --violet:#75634c;--green:#36775c;--red:#a64d4d;
+ --shadow:0 3px 12px rgba(48,43,32,.045);
+}
+body{
+ background-color:var(--bg);
+ background-image:linear-gradient(90deg,rgba(56,85,94,.035) 1px,transparent 1px);
+ background-size:32px 32px;
+ color:var(--text);
+ font-family:"PT Sans",Arial,sans-serif;
+ font-size:16px;line-height:1.6;
+}
+h1,h2,h3,.brand strong,.big-stat,.question,.formula{
+ font-family:"PT Serif",Georgia,serif;
+}
+.shell{max-width:1060px;padding-top:24px}
+.top{padding:0 0 16px;border-bottom:1px solid #d8d2c5;margin-bottom:25px}
+.logo{width:40px;height:40px;border-radius:8px;background:#28566b;box-shadow:none;font-size:21px}
+.brand strong{font-size:18px;font-weight:700;letter-spacing:0}
+.brand small{font-size:12px;letter-spacing:.2px;color:#727873}
+.pill{background:#ebe7de;border-color:#d8d2c5;color:#59635f;border-radius:5px}
+.avatar{border-radius:8px;background:#dce5df;color:#28566b}
+.hero{gap:15px}
+.hero-main,.hero-side,.card,.lesson-card,.quiz-box,.demo{
+ background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow)
+}
+.hero-main{padding:32px;background:#28566b;color:#fff;border-color:#28566b}
+.hero-main:after{width:220px;height:220px;border-color:#ffffff1a;box-shadow:0 0 0 30px #ffffff07,0 0 0 60px #ffffff04}
+.eyebrow{font-size:11px;letter-spacing:1.15px;font-weight:700;color:#477b70}
+.hero-main .eyebrow{color:#d2e3dc}
+.hero h1{font-size:clamp(31px,4.7vw,45px);line-height:1.13;letter-spacing:-.7px;margin:13px 0}
+.hero p{font-size:16px;line-height:1.65;color:#e0e9e5;max-width:470px}
+.primary,.secondary,.ghost{border-radius:6px;padding:11px 16px;font-family:"PT Sans",Arial,sans-serif;font-size:15px}
+.primary{background:#e2e9df;color:#244a50;box-shadow:none}
+.primary:hover{filter:brightness(.97);transform:translateY(-1px)}
+.secondary{background:#e8eee8;color:#28566b;border:1px solid #cbd8cf}
+.ghost{background:transparent;border:1px solid #d4cebf;color:#50616a}
+.hero-side{padding:22px;background:#fffefa;min-height:205px}
+.side-top{font-size:12px;letter-spacing:.6px;color:#6b7470}
+.big-stat{font-size:39px;color:#28566b;font-weight:700}
+.progress,.q-progress{background:#e8e4da;border-radius:4px}
+.progress span,.q-progress span{background:#477b70}
+.stat-foot{font-size:12px;color:#747b76}
+.section-head{margin:31px 2px 13px}
+.section-head h2{font-size:22px;letter-spacing:-.2px;color:#2c4147}
+.section-head span{font-size:13px;color:#747b76}
+.topics{gap:13px}
+.topic{background:#fffefa;border:1px solid #dcd7cb;border-radius:8px;min-height:182px;padding:19px;box-shadow:0 2px 7px rgba(48,43,32,.025)}
+.topic:hover{transform:translateY(-2px);border-color:#8ba59b;background:#fff}
+.topic .emoji{font-size:25px;margin-bottom:13px;filter:grayscale(.15)}
+.topic h3{font-size:19px;color:#2c4147;letter-spacing:0}
+.topic p{font-size:14px;line-height:1.55;color:#69736f}
+.topic .topic-bottom{font-size:12px;color:#65736d}
+.tag{background:#edf0e9;color:#47675d;border-radius:4px;font-size:10px;letter-spacing:.35px}
+.card{padding:20px}
+.card h3,.demo h3{font-size:18px;color:#2c4147}
+.activity{border-color:#eee9df;padding:10px 0}
+.activity-icon{background:#edf0e9;border-radius:7px}
+.activity b{font-size:14px}
+.activity small{font-size:12px;color:#747b76}
+.tip{background:#f2f4ee;border:1px solid #e1e6dc;color:#485d53;border-radius:6px;font-size:14px;line-height:1.6}
+.view .back{color:#526a70}
+.page-head{margin-bottom:17px}
+.page-head h1{font-size:30px;color:#2c4147;letter-spacing:-.35px}
+.page-head p{font-size:14px;color:#6d7472}
+.lesson-layout{grid-template-columns:minmax(0,1fr) 285px;gap:14px}
+.lesson-card{padding:27px}
+.lesson-card h2{font-size:25px;color:#2c4147;letter-spacing:-.3px}
+.lesson-card h3{font-size:19px;color:#2c4147}
+.lesson-card p{font-size:16px;line-height:1.72;color:#4f5c59}
+.formula{font-size:23px;background:#f1f3ed;border:1px solid #dfe5dc;padding:13px 17px;border-radius:6px;color:#285d59}
+.note{background:#f1f4ef;border-left:3px solid #477b70;padding:12px 14px;border-radius:0 6px 6px 0;color:#40584f}
+.demo{background:#fffefa;padding:18px}
+.demo h3{margin-bottom:6px}
+.demo p{font-size:13px;line-height:1.55;color:#707a75}
+.demo label{font-size:13px;color:#52615a}
+.demo input{accent-color:#477b70}
+.demo-result{font-size:14px;color:#397b72}
+.quiz-box{padding:25px}
+.quiz-meta{font-size:12px;color:#747b76;letter-spacing:.3px}
+.question{font-size:23px;color:#2c4147;letter-spacing:-.2px;line-height:1.4}
+.answer{background:#faf9f4;border:1px solid #ded9ce;color:#303b3b;border-radius:6px;padding:12px 14px;font-size:15px}
+.answer:hover:not(:disabled){background:#f0f3ed;border-color:#8ba59b}
+.answer.correct{background:#e8f1e9;border-color:#83a98e;color:#285b42}
+.answer.wrong{background:#f6eae7;border-color:#cb9389;color:#84423d}
+.feedback.good{background:#e8f1e9;color:#285b42}
+.feedback.bad{background:#f6eae7;color:#84423d}
+.open-answer{border-color:#e8e2d7}
+.open-answer textarea{background:#fffefa;color:var(--text);border-color:#d8d1c3;border-radius:6px;font:15px/1.5 "PT Sans",Arial,sans-serif}
+.open-answer textarea:focus{border-color:#477b70}
+.toast{background:#28566b;color:#fff;border-radius:6px}
+.lesson-progress{height:5px;background:#e8e4da;border-radius:4px;overflow:hidden;margin:0 0 18px}
+.lesson-progress span{display:block;height:100%;background:#477b70;transition:width .2s}
+.lesson-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid #eee8dd}
+.lesson-tools .muted{font-size:12px}
+.step-dots{display:flex;gap:7px;align-items:center}
+.step-dots button{width:9px;height:9px;padding:0;border-radius:50%;background:#d8d4c9}
+.step-dots button.current{background:#397b72;outline:3px solid #dce9e3}
+.step-dots button.passed{background:#91aaa0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #397b72;outline-offset:3px}
+@media(max-width:760px){
+ .shell{padding:14px 14px 40px}
+ .top{margin-bottom:20px}
+ .hero{grid-template-columns:1fr}
+ .hero-main{padding:24px}
+ .hero h1{letter-spacing:-.4px}
+ .hero-side{min-height:160px}
+ .topics{grid-template-columns:1fr 1fr}
+ .topic{min-height:170px;padding:15px}
+ .lesson-layout{grid-template-columns:1fr}
+ .lesson-card{padding:21px}
+ .side-lesson{display:grid;grid-template-columns:1fr 1fr}
+ .bottom-grid{grid-template-columns:1fr}
+ .section-head{margin-top:24px}
+ .page-head{align-items:flex-start}
+ .page-head h1{font-size:25px}
+}
+@media(max-width:430px){
+ .topics{grid-template-columns:1fr}
+ .topic{min-height:140px}
+ .topic .emoji{margin-bottom:7px}
+ .topic .topic-bottom{margin-top:10px}
+ .side-lesson{grid-template-columns:1fr}
+ .pill.hide-mobile{display:none}
+ .quiz-box{padding:16px}
+ .question{font-size:20px}
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">⚛</div><div><strong>ФИЗИКА <span style="color:#80a8ff">/ 7 КЛАСС</span></strong><small>Учебная тетрадь</small></div></div>
+ <div class="top-right"><div class="pill hide-mobile">КОНСПЕКТ · ОПЫТЫ · ЗАДАНИЯ</div><div class="avatar">У</div></div>
+</header>
+<main id="home" class="view active">
+ <section class="hero">
+  <div class="hero-main"><div class="eyebrow">ФИЗИКА ВОКРУГ НАС · 7 КЛАСС</div><h1>Разберёмся,<br><span style="color:#85aaff">как это работает.</span></h1><p>Короткие объяснения, примеры из жизни и небольшие опыты. Выбери тему и двигайся по шагам.</p><button class="primary" onclick="openTopic('friction')">Открыть первую тему&nbsp; →</button></div>
+  <div class="hero-side"><div><div class="side-top"><span>МОИ РЕЗУЛЬТАТЫ</span><span>✧</span></div><div class="big-stat" id="progressPercent">0%</div><div class="progress"><span id="progressBar"></span></div><div class="stat-foot"><span id="completedCount">0 из 25 шагов</span><span>Всего: 25 шагов</span></div></div><div class="stat-foot"><span>⚡ Набрано баллов</span><b id="points">0 XP</b></div></div>
+ </section>
+ <div class="section-head"><h2>Темы этого раздела</h2><span>Пять тем · 25 учебных шагов</span></div>
+ <section class="topics">
+  <button class="topic" onclick="openTopic('friction')"><span class="emoji">🧊</span><h3>Сила трения</h3><p>Почему предметы замедляются и как поверхности влияют на движение.</p><div class="topic-bottom"><span id="frictionState">0 / 5 шагов</span><span class="tag">ТЕМА 1</span></div></button>
+  <button class="topic" onclick="openTopic('density')"><span class="emoji">⚖️</span><h3>Плотность</h3><p>Как масса и объём помогают понять, почему тела тонут или плавают.</p><div class="topic-bottom"><span id="densityState">0 / 5 шагов</span><span class="tag">ТЕМА 2</span></div></button>
+  <button class="topic" onclick="openTopic('inertia')"><span class="emoji">🚌</span><h3>Инерция</h3><p>Почему тело сохраняет покой или продолжает двигаться.</p><div class="topic-bottom"><span id="inertiaState">0 / 5 шагов</span><span class="tag">ТЕМА 3</span></div></button>
+  <button class="topic" onclick="openTopic('weight')"><span class="emoji">🏋️</span><h3>Вес</h3><p>Что такое вес тела, от чего он зависит и чем отличается от массы.</p><div class="topic-bottom"><span id="weightState">0 / 5 шагов</span><span class="tag">ТЕМА 4</span></div></button>
+  <button class="topic" onclick="openTopic('si')"><span class="emoji">📏</span><h3>СИ</h3><p>Международная система единиц: основные величины, единицы и переводы.</p><div class="topic-bottom"><span id="siState">0 / 5 шагов</span><span class="tag">ТЕМА 5</span></div></button>
+ </section>
+ <div class="section-head"><h2>Дополнительно</h2><span>Материалы для работы</span></div>
+ <section class="bottom-grid">
+  <div class="card"><h3>С чего начать</h3><div class="activity"><div class="activity-icon">📘</div><div><b>Сначала прочитай объяснение</b><small>Открой одну из тем выше</small></div></div><div class="activity"><div class="activity-icon">🎯</div><div><b>Потом ответь на вопросы</b><small>Проверь себя после урока</small></div></div><div class="activity"><div class="activity-icon">🧪</div><div><b>Попробуй изменить условия</b><small>Посмотри, как меняется результат</small></div></div></div>
+  <div class="card"><h3>Небольшая подсказка</h3><div class="tip">Когда встретишь формулу, попробуй сначала назвать, что означает каждая буква. Затем найди пример из обычной жизни — так легче понять, где её применять.</div><p class="muted" style="font-size:11px;margin:12px 0 0">Прогресс сохраняется в этом браузере.</p></div>
+ </section>
+</main>
+<section id="topicView" class="view">
+ <button class="back" onclick="showHome()">← На главную</button>
+ <div class="page-head"><div><div class="eyebrow" id="topicEyebrow">ТЕМА 1</div><h1 id="topicTitle">Сила трения</h1><p id="topicSubtitle">Посмотрим, от чего зависит трение.</p></div><span class="tag" id="topicStep">ШАГ 1 / 5</span></div>
+ <div class="lesson-layout">
+  <article class="lesson-card"><div class="lesson-progress"><span id="lessonProgressBar"></span></div><div id="lessonContent"></div><div class="lesson-tools"><span class="muted" id="lessonProgressText">Шаг 1 из 5</span><div class="step-dots" id="stepDots" aria-label="Шаги урока"></div></div></article>
+  <aside class="side-lesson">
+   <div class="demo" id="demoPanel"></div>
+   <div class="card"><h3>Что важно запомнить</h3><div id="keyPoint" class="tip">Сила трения возникает при соприкосновении поверхностей.</div></div>
+  </aside>
+ </div>
+ <div style="display:flex;justify-content:space-between;gap:10px;margin-top:17px"><button class="ghost" onclick="showHome()">← К темам</button><button class="primary" id="lessonNext" onclick="startQuiz()">Перейти к тренировке →</button></div>
+</section>
+<section id="quizView" class="view">
+ <button class="back" onclick="showHome()">← На главную</button>
+ <div class="page-head"><div><div class="eyebrow">ПРОВЕРЬ СЕБЯ</div><h1 id="quizTitle">Проверка по теме</h1><p>Выбери один вариант. После ответа появится пояснение.</p></div><span class="tag">+10 XP за ответ</span></div>
+ <div class="quiz-box"><div class="quiz-meta"><span id="qNumber">ВОПРОС 1 / 5</span><span id="qScore">0 правильных</span></div><div class="q-progress"><span id="qBar"></span></div><h2 class="question" id="questionText"></h2><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="quiz-actions"><span class="muted" id="quizHint">Вспомни объяснение из урока.</span><button class="primary" id="nextQuestion" disabled onclick="nextQuestion()">Далее →</button></div>
+ <div class="open-answer"><h3 style="margin:0 0 6px;font-size:15px">Попробуй объяснить сам</h3><p class="muted" style="font-size:12px;margin:0 0 10px">Напиши короткое объяснение. Проверка ищет в тексте основные слова по теме и не заменяет проверку учителем.</p><textarea id="freeAnswer" placeholder="Например: сила трения возникает, когда..."></textarea><div style="display:flex;align-items:center;gap:12px;margin-top:9px;flex-wrap:wrap"><button class="secondary" onclick="checkFreeAnswer()">Проверить ответ</button><span id="freeFeedback" class="muted" style="font-size:12px"></span></div></div>
+ </div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const lessons={
+ friction:{name:'Сила трения',subtitle:'Почему предметы замедляются и как поверхности влияют на движение.',icon:'🧊',steps:[
+ {title:'Что такое сила трения?',body:'Сила трения возникает при соприкосновении двух тел и препятствует их относительному движению. Например, когда ты толкаешь книгу по столу, она постепенно останавливается из-за трения.',h:'Трение направлено против движения или возможного движения поверхностей относительно друг друга.',formula:'Fтр',key:'Трение возникает при контакте поверхностей и обычно направлено против скольжения.',demo:'friction'},
+ {title:'От чего зависит трение?',body:'На силу трения влияют свойства и состояние соприкасающихся поверхностей, а также сила, с которой тела прижаты друг к другу. Шероховатая поверхность часто создаёт большее трение, чем гладкая.',h:'Смазка может уменьшать трение, а специальные протекторы помогают его увеличить.',formula:'Fтр зависит от поверхностей и прижатия',key:'Сила трения зависит от материалов, состояния поверхностей и силы прижатия.',demo:'friction'},
+ {title:'Трение полезное и вредное',body:'Без трения мы не смогли бы ходить: обувь цепляется за землю. Трение помогает тормозить велосипед и удерживать предметы в руках. Но оно также изнашивает детали механизмов и нагревает их.',h:'Инженеры не всегда стремятся убрать трение: иногда его нужно увеличить, а иногда уменьшить.',formula:'Полезное ↔ вредное',key:'Трение может помогать движению и безопасности, но вызывать износ и потери энергии.',demo:'friction'},
+ {title:'Как измерить силу трения?',body:'Силу можно измерить динамометром. Если равномерно тянуть брусок по горизонтальной поверхности, показание динамометра приблизительно равно силе трения скольжения.',h:'Сила измеряется в ньютонах (Н).',formula:'[F] = Н',key:'Для измерения силы используют динамометр; единица силы — ньютон.',demo:'friction'},
+ {title:'Подведём итог',body:'Трение — сила взаимодействия соприкасающихся поверхностей. Оно зависит от материала и состояния поверхностей, а также от силы прижатия. В жизни важно уметь управлять трением.',h:'Перед тренировкой попробуй объяснить, почему на льду легче поскользнуться.',formula:'Трение — часть повседневной жизни',key:'Умение управлять трением важно в транспорте, спорте и технике.',demo:'friction'}]},
+ density:{name:'Плотность',subtitle:'Связь массы и объёма вещества.',icon:'⚖️',steps:[
+ {title:'Что такое плотность?',body:'Плотность показывает, какая масса вещества содержится в единице объёма. Два предмета одинакового размера могут иметь разную массу, если сделаны из разных веществ.',h:'Плотность — характеристика вещества.',formula:'ρ = m / V',key:'Плотность равна отношению массы тела к его объёму.',demo:'density'},
+ {title:'Единицы измерения',body:'В Международной системе плотность измеряют в килограммах на кубический метр (кг/м³). Также часто используют граммы на кубический сантиметр (г/см³).',h:'1 г/см³ = 1000 кг/м³.',formula:'кг/м³',key:'Основная единица плотности в СИ — кг/м³.',demo:'density'},
+ {title:'Вычисляем массу и объём',body:'Если известны плотность и объём, массу можно найти умножением. Если известны масса и плотность, объём равен массе, делённой на плотность.',h:'Преобразуй формулу, чтобы найти нужную величину.',formula:'m = ρ · V   |   V = m / ρ',key:'Из формулы ρ = m/V можно выразить массу или объём.',demo:'density'},
+ {title:'Почему тела плавают?',body:'На плавание влияет средняя плотность тела и плотность жидкости. Если средняя плотность тела меньше плотности жидкости, оно может плавать; если больше — тонет (при обычных условиях).',h:'Корабль из стали плавает благодаря полому корпусу: средняя плотность всего корабля меньше плотности воды.',formula:'ρтела < ρжидкости → плавание',key:'Плавучесть связана со сравнением средних плотностей тела и жидкости.',demo:'density'},
+ {title:'Подведём итог',body:'Плотность связывает массу и объём. Она помогает сравнивать вещества, рассчитывать массу предметов и объяснять, почему одни тела тонут, а другие плавают.',h:'Попробуй решить несколько задач на формулу плотности.',formula:'ρ = m / V',key:'Запомни формулу плотности и единицы измерения.',demo:'density'}]},
+ inertia:{name:'Инерция',subtitle:'Почему тела сохраняют своё состояние движения.',icon:'🚌',steps:[
+ {title:'Что такое инерция?',body:'Инерция — явление сохранения телом состояния покоя или равномерного прямолинейного движения, если действие других тел отсутствует или скомпенсировано.',h:'Тело не меняет скорость само по себе — для изменения скорости нужно взаимодействие.',formula:'Инерция — сохранение скорости',key:'Инерция проявляется в стремлении тела сохранять свою скорость.',demo:'inertia'},
+ {title:'Инерция в транспорте',body:'Когда автобус резко тормозит, пассажир наклоняется вперёд: его тело продолжает двигаться по инерции. Когда автобус начинает движение, пассажир может отклониться назад.',h:'Ремень безопасности удерживает человека при резком торможении.',formula:'Изменение скорости требует силы',key:'При торможении тело пассажира стремится продолжать прежнее движение.',demo:'inertia'},
+ {title:'Масса и инертность',body:'Чем больше масса тела, тем труднее изменить его скорость при одинаковом воздействии. Поэтому загруженную тележку разогнать или остановить сложнее, чем пустую.',h:'Масса является мерой инертности тела.',formula:'Больше масса → больше инертность',key:'При большей массе для такого же изменения скорости требуется большее воздействие.',demo:'inertia'},
+ {title:'Инерция и безопасность',body:'Инерция важна при движении автомобилей, велосипедов и спортивного инвентаря. Поэтому нужны ремни безопасности, шлемы и достаточная дистанция для торможения.',h:'Безопасная дистанция учитывает время реакции и тормозной путь.',formula:'Безопасность = учитывать движение',key:'Инерция объясняет, почему важно пристёгиваться и соблюдать дистанцию.',demo:'inertia'},
+ {title:'Подведём итог',body:'Инерция — явление сохранения состояния покоя или равномерного прямолинейного движения. Масса показывает, насколько трудно изменить скорость тела.',h:'Вспомни пример с пассажиром в автобусе и переходи к тренировке.',formula:'Инерция + масса',key:'Инерция — явление, масса — мера инертности.',demo:'inertia'}]}
+ ,
+ weight:{name:'Вес',subtitle:'Сила, с которой тело действует на опору или подвес.',icon:'🏋️',steps:[
+ {title:'Что такое вес тела?',body:'Вес тела — сила, с которой тело вследствие притяжения к Земле действует на опору или подвес. Например, книга давит на стол, а груз растягивает пружину подвеса.',h:'Вес — это сила, поэтому он измеряется в ньютонах.',formula:'P',key:'Вес тела — сила действия тела на опору или подвес.',demo:'weight'},
+ {title:'От чего зависит вес?',body:'Если тело покоится или движется равномерно относительно Земли, его вес по модулю обычно равен силе тяжести. Чем больше масса тела, тем больше сила тяжести и вес.',h:'При обычных условиях около поверхности Земли P = mg.',formula:'P = m · g',key:'При обычных условиях вес зависит от массы тела и ускорения свободного падения.',demo:'weight'},
+ {title:'Масса и вес — не одно и то же',body:'Масса характеризует инертность тела и измеряется в килограммах. Вес является силой и измеряется в ньютонах. Масса тела не становится силой и не измеряется динамометром как вес.',h:'Не путай килограммы (масса) и ньютоны (вес).',formula:'m — кг; P — Н',key:'Масса измеряется в килограммах, вес — в ньютонах.',demo:'weight'},
+ {title:'Когда вес меняется?',body:'При ускоренном движении вверх или вниз вес может отличаться от силы тяжести. Например, в начале движения лифта вверх человек сильнее давит на пол, а при ускорении лифта вниз — слабее.',h:'При свободном падении тело не давит на опору: его вес равен нулю.',formula:'Невесомость: P = 0',key:'Вес может изменяться при ускоренном движении опоры или подвеса.',demo:'weight'},
+ {title:'Подведём итог',body:'Вес — сила, с которой тело действует на опору или подвес. В простом случае его вычисляют по формуле P = mg. Единица веса — ньютон.',h:'Для расчётов у поверхности Земли часто используют g ≈ 9,8 Н/кг или 10 Н/кг.',formula:'P = m · g',key:'Запомни определение веса, отличие от массы и единицу измерения — ньютон.',demo:'weight'}]},
+ si:{name:'СИ',subtitle:'Международная система единиц измерения физических величин.',icon:'📏',steps:[
+ {title:'Зачем нужна система СИ?',body:'Чтобы результаты измерений были понятны и сопоставимы в разных странах, учёные используют согласованную систему единиц — Международную систему единиц (СИ).',h:'СИ помогает одинаково записывать и сравнивать результаты измерений.',formula:'СИ — единая система единиц',key:'СИ — международная система единиц физических величин.',demo:'si'},
+ {title:'Основные единицы',body:'Для длины в СИ используют метр (м), для массы — килограмм (кг), для времени — секунду (с), для температуры — кельвин (К), для силы электрического тока — ампер (А).',h:'В 7 классе особенно часто встречаются метр, килограмм и секунда.',formula:'м · кг · с',key:'Метр, килограмм и секунда — важные основные единицы СИ.',demo:'si'},
+ {title:'Производные единицы',body:'Некоторые единицы составляют из основных. Скорость измеряют в метрах в секунду (м/с), площадь — в квадратных метрах (м²), объём — в кубических метрах (м³), силу — в ньютонах (Н).',h:'Единица силы — ньютон (Н), единица плотности — кг/м³.',formula:'м/с · м² · м³ · Н',key:'Производные единицы образуются из основных единиц.',demo:'si'},
+ {title:'Перевод единиц',body:'Перед вычислениями полезно привести величины к согласованным единицам. Один километр равен 1000 метрам, один час — 3600 секундам, один грамм — 0,001 килограмма.',h:'Например: 2,5 км = 2500 м; 3 мин = 180 с.',formula:'1 км = 1000 м',key:'Перед решением задачи проверь, в каких единицах записаны данные.',demo:'si'},
+ {title:'Подведём итог',body:'СИ задаёт общие единицы измерения физических величин. Записывай число вместе с единицей измерения и внимательно переводи величины перед подстановкой в формулу.',h:'Число без единицы измерения часто не даёт полного физического ответа.',formula:'Величина = число + единица',key:'Используй единицы СИ и не забывай указывать их в ответе.',demo:'si'}]}
+};
+const bank={
+ friction:[
+ ['В каком случае сила трения наибольшая?',['Обувь на льду','Обувь на сухом асфальте','Лыжи на снегу','На гладком мокром полу'],1,'Сухой асфальт обычно обеспечивает лучшее сцепление, чем лёд или мокрый гладкий пол.'],
+ ['Зачем зимой дороги посыпают песком?',['Чтобы было красивее','Чтобы увеличить трение','Чтобы уменьшить трение','Чтобы дорога стала холоднее'],1,'Песок делает поверхность более шероховатой и помогает увеличить сцепление.'],
+ ['Какое трение помогает ходить?',['Трение покоя','Только трение качения','Трение жидкости','Трения нет'],0,'При ходьбе подошва не должна проскальзывать относительно земли — помогает трение покоя.'],
+ ['Чем можно уменьшить трение в механизме?',['Добавить песок','Сделать поверхность грубее','Использовать смазку','Увеличить прижатие'],2,'Смазка разделяет поверхности тонким слоем и обычно уменьшает трение.'],
+ ['В каких единицах измеряется сила трения?',['В килограммах','В ньютонах','В метрах','В паскалях'],1,'Сила трения — это сила, а единица силы в СИ — ньютон (Н).']],
+ density:[
+ ['Как вычислить плотность вещества?',['ρ = m · V','ρ = V / m','ρ = m / V','ρ = m + V'],2,'Плотность равна массе, делённой на объём.'],
+ ['В каких единицах измеряют плотность в СИ?',['кг/м³','Н','м/с','кг'],0,'Единица плотности в СИ — килограмм на кубический метр.'],
+ ['Масса тела 200 г, объём 100 см³. Чему равна плотность?',['0,5 г/см³','2 г/см³','20 г/см³','200 г/см³'],1,'ρ = 200 / 100 = 2 г/см³.'],
+ ['Почему деревянный брусок обычно плавает в воде?',['У дерева нет массы','Его средняя плотность меньше плотности воды','Вода притягивает дерево вверх всегда','Дерево не взаимодействует с водой'],1,'Средняя плотность дерева обычно меньше плотности воды.'],
+ ['Как найти массу, если известны плотность и объём?',['m = ρ · V','m = ρ / V','m = V / ρ','m = ρ + V'],0,'Переставляем элементы формулы ρ = m/V: масса равна плотности, умноженной на объём.']],
+ inertia:[
+ ['Что называют инерцией?',['Увеличение массы','Сохранение состояния покоя или движения','Силу трения','Изменение формы тела'],1,'Инерция — явление сохранения телом состояния покоя или равномерного прямолинейного движения.'],
+ ['Почему пассажир наклоняется вперёд при резком торможении автобуса?',['Из-за магнита','Тело продолжает двигаться по инерции','Из-за уменьшения массы','Потому что исчезает сила тяжести'],1,'Тело пассажира стремится сохранить прежнюю скорость движения.'],
+ ['Что является мерой инертности тела?',['Объём','Температура','Масса','Плотность воздуха'],2,'Чем больше масса, тем труднее изменить скорость тела при одинаковом воздействии.'],
+ ['Для чего нужен ремень безопасности?',['Чтобы увеличить скорость','Чтобы удержать человека при резком торможении','Чтобы уменьшить массу','Чтобы убрать трение'],1,'Ремень удерживает тело, которое по инерции продолжало бы двигаться вперёд.'],
+ ['Какое тело труднее разогнать при одинаковом воздействии?',['Тело большей массы','Тело меньшей массы','Оба всегда одинаково','Тело без объёма'],0,'Большая масса означает большую инертность.']]
+,
+ weight:[
+ ['Что называют весом тела?',['Массу тела','Силу действия тела на опору или подвес','Объём тела','Плотность вещества'],1,'Вес — сила, с которой тело действует на опору или подвес.'],
+ ['В каких единицах измеряется вес?',['В килограммах','В метрах','В ньютонах','В секундах'],2,'Вес является силой и измеряется в ньютонах.'],
+ ['Как найти вес неподвижного тела около Земли?',['P = m · g','P = m / V','P = V / t','P = m + g'],0,'В обычных условиях P = mg.'],
+ ['Что измеряется в килограммах?',['Вес','Сила тяжести','Масса','Ускорение'],2,'Килограмм — единица массы.'],
+ ['Когда тело находится в состоянии невесомости?',['Когда его масса равна нулю','При свободном падении','Когда оно лежит на столе','Когда оно неподвижно на Земле'],1,'При свободном падении тело не действует на опору или подвес.']],
+ si:[
+ ['Как расшифровывается СИ?',['Система измерений','Международная система единиц','Сила инерции','Стандарт измерения'],1,'СИ — Международная система единиц.'],
+ ['Какая единица длины является основной в СИ?',['Сантиметр','Километр','Метр','Миллиметр'],2,'Основная единица длины в СИ — метр.'],
+ ['В чём измеряется масса в СИ?',['В граммах','В килограммах','В ньютонах','В литрах'],1,'Основная единица массы в СИ — килограмм.'],
+ ['Сколько метров в одном километре?',['100','10','1000','10000'],2,'1 км = 1000 м.'],
+ ['Какая единица соответствует скорости в СИ?',['км/ч','м/с','кг/м³','Н'],1,'Скорость в СИ измеряется в метрах в секунду.']]
+};
+let current='friction',step=0,questions=[],qi=0,score=0,answered=false,earned=0;
+let state;
+try{state=JSON.parse(localStorage.getItem('physics07')||'null')||{};}catch(e){state={};}
+state.done=state.done||{};state.xp=Number(state.xp)||0;state.steps=state.steps||{};state.earnedQuestions=state.earnedQuestions||{};
+function save(){localStorage.setItem('physics07',JSON.stringify(state));updateHome()}
+function updateHome(){let done=Object.keys(state.done).filter(k=>state.done[k]).length;let totalSteps=['friction','density','inertia','weight','si'].reduce((n,k)=>n+Math.min(5,(state.steps[k]||[]).filter(Boolean).length),0);let pct=Math.round(totalSteps/25*100);document.getElementById('progressPercent').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';document.getElementById('completedCount').textContent=totalSteps+' из 25 шагов';document.getElementById('points').textContent=state.xp+' XP';['friction','density','inertia','weight','si'].forEach(k=>{document.getElementById(k+'State').textContent=Math.min(5,(state.steps[k]||[]).filter(Boolean).length)+' / 5 шагов'})}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function showHome(){show('home');updateHome()}
+function openTopic(k){current=k;step=0;renderLesson();show('topicView')}
+function renderLesson(){
+ let l=lessons[current],s=l.steps[step],done=state.steps[current]||[];
+ document.getElementById('topicEyebrow').textContent='ТЕМА '+(['friction','density','inertia','weight','si'].indexOf(current)+1);
+ document.getElementById('topicTitle').textContent=l.name;document.getElementById('topicSubtitle').textContent=l.subtitle;
+ document.getElementById('topicStep').textContent='ШАГ '+(step+1)+' / 5';
+ document.getElementById('lessonProgressBar').style.width=((done.filter(Boolean).length)/5*100)+'%';
+ document.getElementById('lessonProgressText').textContent=done.filter(Boolean).length+' из 5 шагов отмечено';
+ document.getElementById('stepDots').innerHTML=l.steps.map((x,i)=>'<button type="button" class="'+(i===step?'current':(done[i]?'passed':''))+'" aria-label="Перейти к шагу '+(i+1)+'" title="Шаг '+(i+1)+'" onclick="goStep('+i+')"></button>').join('');
+ document.getElementById('lessonContent').innerHTML=`<div class="eyebrow">ТЕОРИЯ И ПРИМЕР</div><h2>${s.title}</h2><p>${s.body}</p><div class="note">${s.h}</div><h3>Запомни</h3><div class="formula">${s.formula}</div><p>Проверь идею на мини-опыте справа: измени параметры и посмотри, что происходит. Здесь важнее заметить закономерность, чем просто запомнить запись.</p>`;
+ document.getElementById('keyPoint').textContent=s.key;renderDemo(s.demo);
+ document.getElementById('lessonNext').textContent=step===4?'К вопросам →':'Понятно, дальше →';
+}
+function goStep(i){step=Math.max(0,Math.min(4,i));renderLesson()}
+function markStep(){state.steps[current]=state.steps[current]||[];state.steps[current][step]=true;save()}
+function renderDemo(type){let p=document.getElementById('demoPanel');if(type==='friction'){p.innerHTML=`<h3>🧪 Мини-опыт: поверхности</h3><p>Меняй тип поверхности и наблюдай, как меняется условная сила трения.</p><label>Шероховатость <b id="roughVal">50%</b></label><input id="rough" type="range" min="0" max="100" value="50" oninput="demoFriction()"><label>Сила прижатия <b id="pressVal">50%</b></label><input id="press" type="range" min="0" max="100" value="50" oninput="demoFriction()"><div class="demo-result" id="demoResult">Условное трение: среднее</div>`;demoFriction()}else if(type==='density'){p.innerHTML=`<h3>🧪 Мини-опыт: плотность</h3><p>Измени массу и объём тела. Расчёт выполняется автоматически.</p><label>Масса <b id="massVal">200 г</b></label><input id="mass" type="range" min="50" max="500" step="10" value="200" oninput="demoDensity()"><label>Объём <b id="volumeVal">100 см³</b></label><input id="volume" type="range" min="50" max="500" step="10" value="100" oninput="demoDensity()"><div class="demo-result" id="demoResult">Плотность: 2 г/см³</div>`;demoDensity()}else if(type==='weight'){p.innerHTML=`<h3>🧪 Мини-опыт: вес тела</h3><p>Меняй массу и посмотри, как меняется вес при g = 9,8 Н/кг.</p><label>Масса <b id="weightMassVal">5 кг</b></label><input id="weightMass" type="range" min="1" max="20" value="5" oninput="demoWeight()"><div class="demo-result" id="demoResult">Вес: 49 Н</div>`;demoWeight()}else if(type==='si'){p.innerHTML=`<h3>🧪 Мини-опыт: перевод единиц</h3><p>Введи значение в километрах и переведи его в метры.</p><label>Расстояние <b id="kmVal">2 км</b></label><input id="km" type="range" min="1" max="20" value="2" oninput="demoSI()"><div class="demo-result" id="demoResult">2000 м</div>`;demoSI()}else{p.innerHTML=`<h3>🧪 Мини-опыт: инерция</h3><p>Запусти тележку и попробуй остановить её. Сравни массу.</p><label>Масса тележки <b id="massVal">2 кг</b></label><input id="mass" type="range" min="1" max="10" value="2" oninput="document.getElementById('massVal').textContent=this.value+' кг'"><div style="height:54px;background:#0d1729;border-radius:10px;position:relative;overflow:hidden;margin-top:12px"><div id="cart" style="position:absolute;left:8px;top:10px;font-size:28px">🛒</div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="secondary" onclick="runCart()">▶ Толкнуть</button><button class="ghost" onclick="stopCart()">■ Стоп</button></div><div class="demo-result" id="demoResult">Тележка в покое</div>`}}
+function demoFriction(){let a=+document.getElementById('rough').value,b=+document.getElementById('press').value;document.getElementById('roughVal').textContent=a+'%';document.getElementById('pressVal').textContent=b+'%';let v=a*b/100;document.getElementById('demoResult').textContent='Условная сила трения: '+(v<20?'небольшая':v<55?'средняя':'большая')+' ('+Math.round(v)+' усл. ед.)'}
+function demoWeight(){let m=+document.getElementById('weightMass').value;document.getElementById('weightMassVal').textContent=m+' кг';document.getElementById('demoResult').textContent='Вес: '+(m*9.8).toFixed(1)+' Н'}
+function demoSI(){let km=+document.getElementById('km').value;document.getElementById('kmVal').textContent=km+' км';document.getElementById('demoResult').textContent=(km*1000)+' м'}
+function demoDensity(){let m=+document.getElementById('mass').value,v=+document.getElementById('volume').value;document.getElementById('massVal').textContent=m+' г';document.getElementById('volumeVal').textContent=v+' см³';document.getElementById('demoResult').textContent='Плотность: '+(m/v).toFixed(2)+' г/см³'}
+let cartTimer=null,cartPos=8;function runCart(){stopCart();let cart=document.getElementById('cart'),track=cart.parentElement;let mass=+document.getElementById('mass').value;cartPos=8;let velocity=2.2/mass;document.getElementById('demoResult').textContent='Движение: чем больше масса, тем труднее изменить скорость';cartTimer=setInterval(()=>{cartPos+=velocity;if(cartPos>track.clientWidth-42){cartPos=track.clientWidth-42;stopCart();document.getElementById('demoResult').textContent='Тележка остановилась у края'}cart.style.left=cartPos+'px'},25)}
+function stopCart(){if(cartTimer)clearInterval(cartTimer);cartTimer=null;let r=document.getElementById('demoResult');if(r)r.textContent='Движение остановлено'}
+function startQuiz(){questions=bank[current];qi=0;score=0;earned=0;document.getElementById('nextQuestion').onclick=nextQuestion;document.getElementById('quizTitle').textContent='Проверка по теме: '+lessons[current].name;show('quizView');renderQuestion()}
+function renderQuestion(){let q=questions[qi];answered=false;document.getElementById('qNumber').textContent='ВОПРОС '+(qi+1)+' / '+questions.length;document.getElementById('qScore').textContent=score+' правильных';document.getElementById('qBar').style.width=(qi/questions.length*100)+'%';document.getElementById('questionText').textContent=q[0];document.getElementById('answers').innerHTML='';q[1].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+') '+a;b.onclick=()=>choose(i,b);document.getElementById('answers').appendChild(b)});let f=document.getElementById('feedback');f.className='feedback';f.textContent='';document.getElementById('nextQuestion').disabled=true;document.getElementById('nextQuestion').textContent=qi===questions.length-1?'Завершить →':'Далее →';document.getElementById('quizHint').textContent='Вспомни объяснение из урока.';document.getElementById('freeAnswer').value='';document.getElementById('freeFeedback').textContent=''}
+function choose(i,btn){if(answered)return;answered=true;let q=questions[qi],ok=i===q[2];if(ok){score++;let rewardKey=current+':'+qi;if(!state.earnedQuestions[rewardKey]){state.xp+=10;earned+=10;state.earnedQuestions[rewardKey]=true}else{earned+=0}}document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct');else if(j===i&&!ok)b.classList.add('wrong')});let f=document.getElementById('feedback');f.className='feedback show '+(ok?'good':'bad');f.textContent=(ok?'✓ Верно! ':'✕ Не совсем. Правильный ответ: '+q[1][q[2]]+'. ')+q[3];document.getElementById('qScore').textContent=score+' правильных';document.getElementById('nextQuestion').disabled=false;save()}
+function nextQuestion(){if(qi<questions.length-1){qi++;renderQuestion()}else{state.done[current]=!!state.done[current]||score>=3;if(score>=3){state.steps[current]=[true,true,true,true,true]}save();document.getElementById('quizTitle').textContent='Проверка по теме завершена';document.getElementById('questionText').textContent='Результат: '+score+' из '+questions.length;document.getElementById('answers').innerHTML=`<div class="tip">${score>=4?'Отличная работа! Ты хорошо разобрался в теме.':score>=3?'Хороший результат! Повтори сложные моменты и попробуй ещё раз.':'Не расстраивайся — вернись к уроку и закрепи материал.'}<br><br>Получено: ${earned} XP. Для завершения темы нужно набрать минимум 3 правильных ответа.</div>`;document.getElementById('feedback').className='feedback';document.getElementById('nextQuestion').textContent='На главную';document.getElementById('nextQuestion').disabled=false;document.getElementById('nextQuestion').onclick=showHome;document.getElementById('qBar').style.width='100%'}}
+function checkFreeAnswer(){let s=document.getElementById('freeAnswer').value.toLowerCase().trim(),out=document.getElementById('freeFeedback');if(s.length<8){out.textContent='Добавь немного объяснения.';out.style.color='var(--red)';return}let keys={friction:['трени','поверхност','движен','соприкаса'],density:['масса','объём','объем','дел','плотност'],inertia:['скорост','движен','покой','масса','сохраня'],weight:['вес','сил','опор','подвес','ньютон'],si:['систем','единиц','метр','килограмм','секунд']};let hits=keys[current].filter(k=>s.includes(k)).length;out.textContent=hits>=2?'✓ В ответе есть ключевые понятия. Хорошее начало!':'Попробуй упомянуть основные понятия темы: '+keys[current].slice(0,3).join(', ')+'.';out.style.color=hits>=2?'var(--green)':'var(--muted)'}
+document.getElementById('lessonNext').onclick=()=>{markStep();if(step<4){step++;renderLesson()}else startQuiz()};
+updateHome();
+</script>
+</body></html>
